@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.env.*
+*.egg-info/
+dist/
+build/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data / model artifacts (keep the repo light)
+data/
+*.ckpt
+*.pt
+*.safetensors
+runs/
+outputs/
+wandb/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
