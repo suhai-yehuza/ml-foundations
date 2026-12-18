@@ -1,0 +1,43 @@
+name: Notebooks
+
+# The Colab badges point at master, so every notebook on master must run top to
+# bottom. This runs each one in a fresh environment and fails on any error or
+# failed assert, and checks Ruff.
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: Run every notebook
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install the locked environment
+        run: uv sync --locked
+
+      - name: Ruff
+        run: |
+          uvx ruff check .
+          uvx ruff format --check .
+
+      - name: Execute notebooks
+        run: |
+          mkdir -p "$RUNNER_TEMP/executed"
+          find . -name "*.ipynb" -not -path "./.venv/*" | sort | while read -r nb; do
+            echo "::group::$nb"
+            uv run --with nbconvert jupyter nbconvert --to notebook --execute \
+              --output-dir "$RUNNER_TEMP/executed" "$nb"
+            echo "::endgroup::"
+          done
