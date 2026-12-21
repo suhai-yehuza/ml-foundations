@@ -21,6 +21,16 @@ The notebooks build on each other, so go in order. Folders are numbered in the o
 | 02 Linear algebra | [01 Vectors and matrices](02-linear-algebra/01-vectors-and-matrices.ipynb) | Vectors, the dot product, matrix multiplication, the transpose, and the identity, in NumPy | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/suhai-yehuza/ml-foundations/blob/master/02-linear-algebra/01-vectors-and-matrices.ipynb) |
 | 03 Zero to Hero | [01 Tensors and autograd](03-zero-to-hero/01-tensors-and-autograd.ipynb) | PyTorch tensors and broadcasting, then autograd checked against a gradient I worked out by hand | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/suhai-yehuza/ml-foundations/blob/master/03-zero-to-hero/01-tensors-and-autograd.ipynb) |
 
+## Notes
+
+Reading notes as PDFs, numbered in the order I worked through them and kept here so I can come back to them. The short version is the post [How an LLM gets trained](https://suhai.yehuza.com/projects/how-an-llm-gets-trained) on my site.
+
+| Note | What it covers |
+| ---- | -------------- |
+| [01 ML introduction](notes/01-ml-introduction.pdf) | My handwritten glossary of about 200 ML terms, regrouped into 16 topics, with corrections marked in blue |
+| [02 Neural networks](notes/02-neural-networks.pdf) | The [3Blue1Brown neural network series](https://www.3blue1brown.com/topics/neural-networks): what a network is, gradient descent, backpropagation, and transformers |
+| [03 How LLMs are trained](notes/03-how-llms-are-trained.pdf) | Andrej Karpathy's [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI): pre-training, fine-tuning, reinforcement learning, and how the model behaves as a result |
+
 ## Target areas
 
 - `01-python-basics/`: a warm-up, to make sure the setup works.
